@@ -1,0 +1,53 @@
+# Anciennes URL du site Webflow (vers la version FR)
+/chaletblackdiamond  /fr/le-black-diamond/  301
+/tignesblackdiamondbreviere  /fr/le-black-diamond/  301
+/prestations  /fr/le-black-diamond/services/  301
+/infos/acces  /fr/guide-tignes/#acces  301
+/infos/recrutement  /fr/contact/  301
+/infos/mentions-legales  /fr/contact/  302
+/suites/chaletubudtignesblackdiamond  /fr/chalets/ubud/  301
+/suites/chalettangocharlietignes  /fr/chalets/tango-charlie/  301
+/suites/chaletbabylontignes  /fr/chalets/babylon/  301
+/suites/chaletraventignes  /fr/chalets/raven/  301
+/suites/chambredoublesouspente  /fr/chalets/  301
+/suites/*  /fr/chalets/  301
+
+# Liens de la maquette V7 (fichiers .html)
+/Accueil-EN.html  /  301
+/Accueil-FR.html  /fr/  301
+/Chalets-EN.html  /chalets/  301
+/Chalets-FR.html  /fr/chalets/  301
+/Le-Black-Diamond-EN.html  /the-black-diamond/  301
+/Le-Black-Diamond-FR.html  /fr/le-black-diamond/  301
+/Services-EN.html  /the-black-diamond/services/  301
+/Services-FR.html  /fr/le-black-diamond/services/  301
+/Seminaires-EN.html  /seminars/  301
+/Seminaires-FR.html  /fr/seminaires/  301
+/Guide-Tignes-EN.html  /tignes-guide/  301
+/Guide-Tignes-FR.html  /fr/guide-tignes/  301
+/FAQ-EN.html  /faq/  301
+/FAQ-FR.html  /fr/faq/  301
+/Contact-EN.html  /contact/  301
+/Contact-FR.html  /fr/contact/  301
+/Chalet-Raven-EN.html  /chalets/raven/  301
+/Chalet-Raven-FR.html  /fr/chalets/raven/  301
+/Chalet-Banksy-EN.html  /chalets/banksy/  301
+/Chalet-Banksy-FR.html  /fr/chalets/banksy/  301
+/Chalet-Babylon-EN.html  /chalets/babylon/  301
+/Chalet-Babylon-FR.html  /fr/chalets/babylon/  301
+/Chalet-Charlie-EN.html  /chalets/charlie/  301
+/Chalet-Charlie-FR.html  /fr/chalets/charlie/  301
+/Chalet-Tango-EN.html  /chalets/tango/  301
+/Chalet-Tango-FR.html  /fr/chalets/tango/  301
+/Chalet-Tango-Charlie-EN.html  /chalets/tango-charlie/  301
+/Chalet-Tango-Charlie-FR.html  /fr/chalets/tango-charlie/  301
+/Chalet-Ubud-EN.html  /chalets/ubud/  301
+/Chalet-Ubud-FR.html  /fr/chalets/ubud/  301
+/Appartement-Eclipse-EN.html  /chalets/eclipse/  301
+/Appartement-Eclipse-FR.html  /fr/chalets/eclipse/  301
+/Appartement-Rafale-EN.html  /chalets/rafale/  301
+/Appartement-Rafale-FR.html  /fr/chalets/rafale/  301
+/index.html  /  301
+
+# Variantes sans barre finale
+/fr  /fr/  301

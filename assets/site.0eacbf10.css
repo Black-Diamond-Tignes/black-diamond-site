@@ -823,4 +823,15 @@ tr.row{transition:background .3s} tr.row:hover{background:#F1F2F3}
 .s200{font-size:28px!important;line-height:1.1!important}
 .s201{flex-wrap:wrap!important;gap:28px 16px!important;padding:48px 18px 48px 18px!important}
 }
-/*nav6*/@media (min-width:861px) and (max-width:1320px){.nav4{gap:14px!important;flex-wrap:nowrap!important}.nav4 a{font-size:11px!important;letter-spacing:.08em!important;white-space:nowrap}}@media (min-width:861px) and (max-width:1100px){.nav4 a[href="/fr/reserver/"],.nav4 a[href="/booking/"]{display:none}}@media (min-width:861px) and (max-width:1000px){.nav4 a{font-size:10px!important;letter-spacing:.04em!important}.nav4{gap:12px!important}header img{min-width:120px}header .s6{white-space:nowrap}}
+/*nav6*/@media (min-width:861px) and (max-width:1320px){.nav4{gap:14px!important;flex-wrap:nowrap!important}.nav4 a{font-size:11px!important;letter-spacing:.08em!important;white-space:nowrap}}@media (min-width:861px) and (max-width:1100px){.nav4 a[href="/fr/reserver/"],.nav4 a[href="/booking/"]{display:none}}@media (min-width:861px) and (max-width:1000px){.nav4 a{font-size:10px!important;letter-spacing:.04em!important}.nav4{gap:12px!important}header img{min-width:120px}header .s6{white-space:nowrap}}/*hyb*/
+div[aria-hidden="true"]:has(> svg[viewBox="0 0 1440 120"]){display:none!important}
+.frame{border-radius:12px;overflow:hidden}
+.frame img,.mos img,.mos button{border-radius:10px}
+.tile,.tile img{border-radius:10px;overflow:hidden}
+p{line-height:1.75}
+.sb .hs{opacity:0;transition:opacity 1.8s ease}
+.sb .hs.on{opacity:1}
+.hbar{position:absolute;right:32px;bottom:28px;z-index:3;display:flex;gap:8px}
+.hbar i{display:block;width:36px;height:3px;background:rgba(255,255,255,.35);cursor:pointer}
+.hbar i.on{background:#FF5A1F}
+@media (prefers-reduced-motion:reduce){.sb .hs{transition:none}}

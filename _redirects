@@ -1,3 +1,6 @@
+/netlify.toml  /404.html  404
+/package.json  /404.html  404
+/netlify/*  /404.html  404
 /journal/tignes-or-val-d-isere-where-to-stay/ /journal/where-to-stay-in-tignes/ 301
 /annecy-restaurants  /fr/guide-tignes/les-brevieres/  301
 /annecy-randonnees  /fr/guide-tignes/ete/  301

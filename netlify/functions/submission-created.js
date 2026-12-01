@@ -1,0 +1,54 @@
+// Accusé de réception automatique des formulaires Netlify (contact et devis séminaire), en français ou en anglais.
+// Déclenché par Netlify à chaque demande validée (hors spam). Variables à définir dans Netlify :
+//   GMAIL_USER = blackdiamondtignes@gmail.com   GMAIL_APP_PASSWORD = mot de passe d'application Gmail
+const nodemailer = require("nodemailer");
+
+const LINKS = {
+  fr: "https://reservation.sommets-prives.com/location/locations-tignes-d36301/",
+  en: "https://reservation.sommets-prives.com/en/rentals/rentals-tignes-d36301/",
+};
+const TXT = {
+  fr: {
+    subject: "Black Diamond Tignes : nous avons bien reçu votre demande",
+    hello: (n) => (n ? `Bonjour ${n},` : "Bonjour,"),
+    body: "Merci pour votre message. Notre équipe l'a bien reçu et vous répond sous 24 h.",
+    dispo: "En attendant, les disponibilités de chaque chalet sont à jour en temps réel sur notre plateforme de réservation :",
+    cta: "Voir les disponibilités",
+    bye: "À très bientôt aux Brévières,",
+    team: "L'équipe du Black Diamond",
+  },
+  en: {
+    subject: "Black Diamond Tignes: we've received your request",
+    hello: (n) => (n ? `Hello ${n},` : "Hello,"),
+    body: "Thank you for getting in touch. Our team has received your message and will reply within 24 hours.",
+    dispo: "In the meantime, each chalet's availability is updated in real time on our booking platform:",
+    cta: "Check availability",
+    bye: "See you soon in Les Brévières,",
+    team: "The Black Diamond team",
+  },
+};
+const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+exports.handler = async (event) => {
+  try {
+    const p = JSON.parse(event.body || "{}").payload || {};
+    const d = p.data || {};
+    const to = (d.email || d["e-mail"] || p.email || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return { statusCode: 200, body: "pas d'e-mail valide" };
+    const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
+    const t = TXT[lg];
+    const name = String(d.nom || d.name || "").trim().split(/\s+/)[0] || "";
+    const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+    const text = `${t.hello(name)}\n\n${t.body}\n\n${t.dispo}\n${LINKS[lg]}\n\n${t.bye}\n${t.team}\n${sign}\n`;
+    const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
+<p>${esc(t.hello(name))}</p><p>${esc(t.body)}</p><p>${esc(t.dispo)}</p>
+<p><a href="${LINKS[lg]}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
+<p>${esc(t.bye)}<br><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
+    const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
+    await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+    return { statusCode: 200, body: "ok" };
+  } catch (e) {
+    console.error("accusé de réception :", e.message);
+    return { statusCode: 200, body: "erreur envoi" };
+  }
+};

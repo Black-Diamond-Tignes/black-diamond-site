@@ -1,0 +1,6 @@
+{
+  "name": "black-diamond-site",
+  "private": true,
+  "description": "Site Black Diamond Tignes. Dépendance de la fonction d'accusé de réception des formulaires.",
+  "dependencies": { "nodemailer": "^6.9.16" }
+}

@@ -1006,6 +1006,8 @@ section[data-avis] .s6a{color:#0E0E0E}
 .s189 svg g[stroke="#FFFFFF"]{stroke:#0E0E0E}.s189 [style*="color:#FFFFFF"]{color:#0E0E0E!important}
 
 svg.s25 g[transform]{display:none}
+body section .s5e.s5e,body section .s11.s11{color:#FF5A1F!important}
+section p[data-esprit]{font-size:1.04em;line-height:1.75}
 svg.s25 g{stroke-width:1.15}
 svg.s25[width="40"] g:not([transform]),svg.s25[width="64"] g:not([transform]){stroke:#FF5A1F;stroke-width:1.1}
 .btn:hover{transform:none!important;box-shadow:none!important;opacity:.82}

@@ -1,22 +1,25 @@
+/journal/tignes-or-val-d-isere-where-to-stay/ /journal/where-to-stay-in-tignes/ 301
+/annecy-restaurants  /fr/guide-tignes/les-brevieres/  301
+/annecy-randonnees  /fr/guide-tignes/ete/  301
 /fr/journal/louer-un-grand-chalet-a-tignes-pour-un-groupe/ /fr/journal/location-chalet-tignes-grand-groupe/ 301
 /journal/renting-a-large-chalet-in-tignes-for-a-group/ /journal/large-group-ski-chalet-tignes/ 301
 /fr/journal/les-brevieres-village-authentique-de-tignes/ /fr/journal/que-faire-a-tignes-les-brevieres/ 301
 /journal/les-brevieres-the-authentic-village-of-tignes/ /journal/things-to-do-in-tignes-les-brevieres/ 301
 /journal/planning-a-ski-seminar-in-tignes/ /journal/corporate-ski-retreat-tignes/ 301
 /fr/journal/tignes-ou-val-d-isere-comment-choisir/ /fr/journal/tignes-ou-val-d-isere-ou-loger/ 301
-/journal/tignes-or-val-d-isere-how-to-choose/ /journal/tignes-or-val-d-isere-where-to-stay/ 301
+/journal/tignes-or-val-d-isere-how-to-choose/ /journal/where-to-stay-in-tignes/ 301
 # Anciennes URL du site Webflow (vers la version FR)
-/chaletblackdiamond  /fr/le-black-diamond/  301
-/tignesblackdiamondbreviere  /fr/le-black-diamond/  301
+/chaletblackdiamond  /fr/chalets/  301
+/tignesblackdiamondbreviere  /fr/guide-tignes/les-brevieres/  301
 /prestations  /fr/le-black-diamond/services/  301
 /infos/acces  /fr/guide-tignes/acces/  301
 /infos/recrutement  /fr/contact/  301
-/infos/mentions-legales  /fr/contact/  302
+/infos/mentions-legales  /fr/mentions-legales/  301
 /suites/chaletubudtignesblackdiamond  /fr/chalets/ubud/  301
 /suites/chalettangocharlietignes  /fr/chalets/tango-charlie/  301
 /suites/chaletbabylontignes  /fr/chalets/babylon/  301
 /suites/chaletraventignes  /fr/chalets/raven/  301
-/suites/chambredoublesouspente  /fr/chalets/  301
+/suites/chambredoublesouspente  /fr/chalets/banksy/  301
 /suites/*  /fr/chalets/  301
 
 # Liens de la maquette V7 (fichiers .html)

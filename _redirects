@@ -1,3 +1,11 @@
+https://blackdiamondtignes.fr/ https://www.blackdiamondtignes.com/fr/ 301!
+https://blackdiamondtignes.fr/* https://www.blackdiamondtignes.com/:splat 301!
+http://blackdiamondtignes.fr/ https://www.blackdiamondtignes.com/fr/ 301!
+http://blackdiamondtignes.fr/* https://www.blackdiamondtignes.com/:splat 301!
+https://www.blackdiamondtignes.fr/ https://www.blackdiamondtignes.com/fr/ 301!
+https://www.blackdiamondtignes.fr/* https://www.blackdiamondtignes.com/:splat 301!
+http://www.blackdiamondtignes.fr/ https://www.blackdiamondtignes.com/fr/ 301!
+http://www.blackdiamondtignes.fr/* https://www.blackdiamondtignes.com/:splat 301!
 /netlify.toml  /404.html  404
 /package.json  /404.html  404
 /netlify/*  /404.html  404

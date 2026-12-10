@@ -29,12 +29,49 @@ const TXT = {
 };
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// Espace clients : e-mail de bienvenue avec le lien de l'espace (formulaire « espace-clients »).
+const ESP = {
+  fr: {
+    url: "https://www.blackdiamondtignes.com/fr/espace-clients/",
+    subject: "Votre espace Black Diamond est prêt",
+    hello: (n) => (n ? `Bonjour ${n},` : "Bonjour,"),
+    body: "Voici l'accès à votre espace Black Diamond. Vous y trouverez notre guide des activités à Tignes, l'offre Massage Me (5 % avec le code BLACKDIAMOND5) et l'accès prioritaire aux dates de l'hiver prochain.",
+    cta: "Ouvrir mon espace",
+    bye: "Bon séjour aux Brévières,",
+    team: "L'équipe du Black Diamond",
+  },
+  en: {
+    url: "https://www.blackdiamondtignes.com/guest-space/",
+    subject: "Your Black Diamond guest space is ready",
+    hello: (n) => (n ? `Hi ${n},` : "Hi,"),
+    body: "Here's your access to the Black Diamond guest space. Inside: our Tignes activity guide, the Massage Me offer (5% off with code BLACKDIAMOND5) and early access to next winter's dates.",
+    cta: "Open my guest space",
+    bye: "Enjoy your stay in Les Brévières,",
+    team: "The Black Diamond team",
+  },
+};
+async function espace(to, d) {
+  const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
+  const t = ESP[lg];
+  const name = String(d.prenom || "").trim().split(/\s+/)[0] || "";
+  const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+  const text = `${t.hello(name)}\n\n${t.body}\n\n${t.url}\n\n${t.bye}\n${t.team}\n${sign}\n`;
+  const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
+<p>${esc(t.hello(name))}</p><p>${esc(t.body)}</p>
+<p><a href="${t.url}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
+<p>${esc(t.bye)}<br><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
+  const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
+  await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+  return { statusCode: 200, body: "ok espace" };
+}
+
 exports.handler = async (event) => {
   try {
     const p = JSON.parse(event.body || "{}").payload || {};
     const d = p.data || {};
     const to = (d.email || d["e-mail"] || p.email || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return { statusCode: 200, body: "pas d'e-mail valide" };
+    if (p.form_name === "espace-clients") return await espace(to, d);
     const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
     const t = TXT[lg];
     const name = String(d.nom || d.name || "").trim().split(/\s+/)[0] || "";

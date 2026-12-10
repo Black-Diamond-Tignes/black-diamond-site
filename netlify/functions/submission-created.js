@@ -65,6 +65,28 @@ async function espace(to, d) {
   return { statusCode: 200, body: "ok espace" };
 }
 
+const NL = {
+  fr: { subject: "Inscription confirmée, Black Diamond Tignes", hello: "Bonjour,",
+    body: "Merci, votre inscription à la newsletter Black Diamond est confirmée. Vous serez prévenu en premier de l'ouverture des dates de l'hiver prochain, ainsi que des disponibilités et nouveautés du Black Diamond. Quelques e-mails par an seulement.",
+    out: "Pour vous désinscrire, répondez simplement à cet e-mail.", cta: "Voir les chalets", url: "https://www.blackdiamondtignes.com/fr/chalets/", team: "L'équipe Black Diamond" },
+  en: { subject: "You're on the list, Black Diamond Tignes", hello: "Hello,",
+    body: "Thank you, your subscription to the Black Diamond newsletter is confirmed. You'll be the first to know when next winter's dates open, along with availability and news from the Black Diamond. Just a few emails a year.",
+    out: "To unsubscribe, simply reply to this email.", cta: "See the chalets", url: "https://www.blackdiamondtignes.com/chalets/", team: "The Black Diamond team" },
+};
+async function newsletter(to, d) {
+  const t = NL[String(d.langue || "").toLowerCase() === "en" ? "en" : "fr"];
+  const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+  const text = `${t.hello}\n\n${t.body}\n\n${t.url}\n\n${t.out}\n\n${t.team}\n${sign}\n`;
+  const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
+<p>${esc(t.hello)}</p><p>${esc(t.body)}</p>
+<p><a href="${t.url}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
+<p style="color:#55595D;font-size:13px">${esc(t.out)}</p>
+<p><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
+  const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
+  await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+  return { statusCode: 200, body: "ok" };
+}
+
 exports.handler = async (event) => {
   try {
     const p = JSON.parse(event.body || "{}").payload || {};
@@ -72,6 +94,7 @@ exports.handler = async (event) => {
     const to = (d.email || d["e-mail"] || p.email || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return { statusCode: 200, body: "pas d'e-mail valide" };
     if (p.form_name === "espace-clients") return await espace(to, d);
+    if (p.form_name === "newsletter") return await newsletter(to, d);
     const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
     const t = TXT[lg];
     const name = String(d.nom || d.name || "").trim().split(/\s+/)[0] || "";

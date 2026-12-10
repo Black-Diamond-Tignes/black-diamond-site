@@ -90,6 +90,6 @@ if(h.indexOf('sommets-prives.com')>-1)ev('clic_reserver',{link_url:a.href,page:l
 else if(h.indexOf('tel:')===0)ev('clic_telephone',{page:location.pathname});
 else if(h.indexOf('mailto:')===0)ev('clic_email',{page:location.pathname});},true);
 document.addEventListener('submit',function(e){var f=e.target,n=f.getAttribute('name')||'';if(!f.hasAttribute('data-netlify'))return;
-if(n==='espace-clients')ev('inscription_espace_clients',{form_name:n});else ev('generate_lead',{form_name:n,page:location.pathname});},true);
+if(n==='espace-clients')ev('inscription_espace_clients',{form_name:n});else if(n==='newsletter')ev('inscription_newsletter',{form_name:n,page:location.pathname});else ev('generate_lead',{form_name:n,page:location.pathname});},true);
 })();</script><!--/ga4b--></body>
 </html>

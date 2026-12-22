@@ -1,18 +1,25 @@
 // Accusé de réception automatique des formulaires Netlify (contact et devis séminaire), en français ou en anglais.
 // Déclenché par Netlify à chaque demande validée (hors spam). Variables à définir dans Netlify :
-//   GMAIL_USER = blackdiamondtignes@gmail.com   GMAIL_APP_PASSWORD = mot de passe d'application Gmail
-//   Envoi depuis contact@blackdiamondtignes.com (OVH), dès que ces deux variables existent :
-//   SMTP_USER = contact@blackdiamondtignes.com   SMTP_PASS = mot de passe de la boîte OVH
-//   (option SMTP_HOST, ssl0.ovh.net par défaut). Sans elles, envoi par Gmail, réponses vers CONTACT.
+//   SMTP_PASS = mot de passe d'application Google de contact@blackdiamondtignes.com : envoi depuis contact@.
+//   (options SMTP_USER et SMTP_HOST, par défaut contact@blackdiamondtignes.com et smtp.gmail.com)
+//   Secours : GMAIL_USER = blackdiamondtignes@gmail.com   GMAIL_APP_PASSWORD = mot de passe d'application Gmail
+//   Sans SMTP_PASS, ou si contact@ est refusé, l'envoi part du Gmail, réponses vers CONTACT.
 const nodemailer = require("nodemailer");
 const CONTACT = "contact@blackdiamondtignes.com";
 async function envoyer(m) {
   const { SMTP_USER, SMTP_PASS, SMTP_HOST, GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
-  const ovh = SMTP_USER && SMTP_PASS;
-  const tr = nodemailer.createTransport(ovh
-    ? { host: SMTP_HOST || "ssl0.ovh.net", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } }
-    : { service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } });
-  await tr.sendMail({ from: `"Black Diamond Tignes" <${ovh ? SMTP_USER : GMAIL_USER}>`, replyTo: CONTACT, ...m });
+  const envoi = (transport, from) =>
+    nodemailer.createTransport(transport).sendMail({ from: `"Black Diamond Tignes" <${from}>`, replyTo: CONTACT, ...m });
+  if (SMTP_PASS) {
+    const user = SMTP_USER || CONTACT;
+    try {
+      await envoi({ host: SMTP_HOST || "smtp.gmail.com", port: 465, secure: true, connectionTimeout: 4000, greetingTimeout: 4000, auth: { user, pass: SMTP_PASS.replace(/\s+/g, "") } }, user);
+      return;
+    } catch (e) {
+      console.error("Envoi depuis contact@ refusé, secours par Gmail :", e.message);
+    }
+  }
+  await envoi({ service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } }, GMAIL_USER);
 }
 
 const LINKS = {

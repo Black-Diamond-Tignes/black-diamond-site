@@ -1,7 +1,19 @@
 // Accusé de réception automatique des formulaires Netlify (contact et devis séminaire), en français ou en anglais.
 // Déclenché par Netlify à chaque demande validée (hors spam). Variables à définir dans Netlify :
 //   GMAIL_USER = blackdiamondtignes@gmail.com   GMAIL_APP_PASSWORD = mot de passe d'application Gmail
+//   Envoi depuis contact@blackdiamondtignes.com (OVH), dès que ces deux variables existent :
+//   SMTP_USER = contact@blackdiamondtignes.com   SMTP_PASS = mot de passe de la boîte OVH
+//   (option SMTP_HOST, ssl0.ovh.net par défaut). Sans elles, envoi par Gmail, réponses vers CONTACT.
 const nodemailer = require("nodemailer");
+const CONTACT = "contact@blackdiamondtignes.com";
+async function envoyer(m) {
+  const { SMTP_USER, SMTP_PASS, SMTP_HOST, GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
+  const ovh = SMTP_USER && SMTP_PASS;
+  const tr = nodemailer.createTransport(ovh
+    ? { host: SMTP_HOST || "ssl0.ovh.net", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } }
+    : { service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } });
+  await tr.sendMail({ from: `"Black Diamond Tignes" <${ovh ? SMTP_USER : GMAIL_USER}>`, replyTo: CONTACT, ...m });
+}
 
 const LINKS = {
   fr: "https://reservation.sommets-prives.com/location/locations-tignes-d36301/",
@@ -54,14 +66,13 @@ async function espace(to, d) {
   const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
   const t = ESP[lg];
   const name = String(d.prenom || "").trim().split(/\s+/)[0] || "";
-  const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+  const sign = `+33 6 85 26 00 91 · ${CONTACT}`;
   const text = `${t.hello(name)}\n\n${t.body}\n\n${t.url}\n\n${t.bye}\n${t.team}\n${sign}\n`;
   const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
 <p>${esc(t.hello(name))}</p><p>${esc(t.body)}</p>
 <p><a href="${t.url}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
 <p>${esc(t.bye)}<br><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
-  const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-  await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+  await envoyer({ to, subject: t.subject, text, html });
   return { statusCode: 200, body: "ok espace" };
 }
 
@@ -75,15 +86,14 @@ const NL = {
 };
 async function newsletter(to, d) {
   const t = NL[String(d.langue || "").toLowerCase() === "en" ? "en" : "fr"];
-  const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+  const sign = `+33 6 85 26 00 91 · ${CONTACT}`;
   const text = `${t.hello}\n\n${t.body}\n\n${t.url}\n\n${t.out}\n\n${t.team}\n${sign}\n`;
   const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
 <p>${esc(t.hello)}</p><p>${esc(t.body)}</p>
 <p><a href="${t.url}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
 <p style="color:#55595D;font-size:13px">${esc(t.out)}</p>
 <p><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
-  const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-  await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+  await envoyer({ to, subject: t.subject, text, html });
   return { statusCode: 200, body: "ok" };
 }
 
@@ -98,14 +108,13 @@ exports.handler = async (event) => {
     const lg = String(d.langue || "").toLowerCase() === "en" ? "en" : "fr";
     const t = TXT[lg];
     const name = String(d.nom || d.name || "").trim().split(/\s+/)[0] || "";
-    const sign = "+33 6 85 26 00 91 · blackdiamondtignes@gmail.com";
+    const sign = `+33 6 85 26 00 91 · ${CONTACT}`;
     const text = `${t.hello(name)}\n\n${t.body}\n\n${t.dispo}\n${LINKS[lg]}\n\n${t.bye}\n${t.team}\n${sign}\n`;
     const html = `<div style="font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.7;color:#0E0E0E;max-width:560px">
 <p>${esc(t.hello(name))}</p><p>${esc(t.body)}</p><p>${esc(t.dispo)}</p>
 <p><a href="${LINKS[lg]}" style="display:inline-block;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px">${esc(t.cta)}</a></p>
 <p>${esc(t.bye)}<br><strong>${esc(t.team)}</strong><br><span style="color:#55595D">${esc(sign)}</span></p></div>`;
-    const tr = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-    await tr.sendMail({ from: `"Black Diamond Tignes" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: t.subject, text, html });
+    await envoyer({ to, subject: t.subject, text, html });
     return { statusCode: 200, body: "ok" };
   } catch (e) {
     console.error("accusé de réception :", e.message);
